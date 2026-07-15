@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Банкротство физических лиц: списание долгов под ключ | Юрист Наташа Бормашенко</title>
+  <style>
+    :root {
+      --bg-color: #f9f7f2;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --text-dark: #1e293b;
+      --text-gray: #64748b;
+      --white: #ffffff;
+      --accent-green: #10b981;
+      --card-bg: #ffffff;
+      --border-color: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body { 
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; 
+      background-color: var(--bg-color); 
+      color: var(--text-dark); 
+      line-height: 1.6; 
+    }
+
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { max-width: 100%; display: block; }
+
+    .container { 
+      max-width: 1200px; 
+      margin: 0 auto; 
+      padding: 0 20px; 
+    }
+
+    section { padding: 80px 0; }
+    .text-center { text-align: center; }
+
+    h1, h2, h3 { line-height: 1.2; }
+    h1 { font-size: 2.8rem; margin-bottom: 24px; font-weight: 800; letter-spacing: -0.02em; }
+    h2 { font-size: 2.2rem; margin-bottom: 40px; font-weight: 700; }
+    h3 { font-size: 1.5rem; margin-bottom: 16px; font-weight: 700; }
+    .lead { 
+      font-size: 1.25rem; 
+      color: var(--text-gray); 
+      max-width: 600px; 
+      margin: 0 auto; 
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 20px 40px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 16px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: none;
+      box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+    }
+    .btn:hover { background: var(--primary-hover); transform: translateY(-3px); box-shadow: 0 15px 30px rgba(37, 99, 235, 0.3); }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+    }
+    .btn-outline:hover { background: var(--primary); color: white; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .card {
+      background: var(--card-bg);
+      padding: 40px;
+      border-radius: 24px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+    }
+
+    /* Hero Section Styles */
+    .hero-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 60px;
+    }
+    .hero-image-container {
+      flex: 1;
+      position: relative;
+    }
+    .hero-image-container img {
+      width: 100%;
+      border-radius: 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      display: block;
+      border: 4px solid var(--white);
+    }
+    .hero-content {
+      flex: 1;
+      text-align: left;
+    }
+
+    /* Price Section Styles */
+    .price-section {
+      background: #fff;
+      padding: 60px 0;
+      position: relative;
+      z-index: 10;
+      border-radius: 32px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.05);
+      margin-top: -40px; /* Overlap effect */
+    }
+    .price-box {
+      background: #f0f4ff;
+      border: 1px solid #e0e7ff;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+    }
+    .price-large { 
+      font-size: 3.5rem; 
+      font-weight: 800; 
+      color: var(--primary); 
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .price-note { 
+      color: var(--text-gray); 
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+    }
+    .monthly-payment {
+      padding: 12px 24px;
+      background: var(--white);
+      color: var(--primary);
+      border-radius: 50px;
+      font-weight: 700;
+      display: inline-block;
+      border: 1px solid var(--primary);
+    }
+
+    .benefits-list li { 
+      display: flex; 
+      align-items: flex-start; 
+      margin-bottom: 16px; 
+    }
+    .benefits-list li::before {
+      content: "✓";
+      color: var(--accent-green);
+      font-weight: bold;
+      margin-right: 16px;
+      font-size: 1.3rem;
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+
+    .disclaimer {
+      font-size: 0.85rem;
+      color: var(--text-gray);
+      margin-top: 30px;
+      text-align: center;
+      border-top: 1px solid var(--border-color);
+      padding-top: 20px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+    .step-item {
+      text-align: center;
+      padding: 30px;
+      background: var(--card-bg);
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+      transition: transform 0.3s;
+    }
+    .step-item:hover { transform: translateY(-5px); }
+    .step-icon {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .faq-accordion {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 10px;
+    }
+    .faq-question {
+      padding: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      color: var(--text-gray);
+      padding: 0 20px;
+    }
+    .faq-answer.open {
+      max-height: 200px;
+      padding-top: 10px;
+      padding-bottom: 20px;
+    }
+    .faq-toggle::after {
+      content: '+';
+      font-weight: bold;
+    }
+    .faq-item.active .faq-toggle::after {
+      content: '−';
+    }
+
+    footer {
+      background: #1e293b;
+      color: #94a3b8;
+      padding: 60px 0 20px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-col h4 { color: #fff; margin-bottom: 20px; }
+    .footer-link { color: #94a3b8; display: block; margin-bottom: 10px; }
+    .footer-link:hover { color: #fff; }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 2.2rem; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .hero-wrapper { flex-direction: column-reverse; text-align: center; }
+      .hero-image-container img { width: 80%; margin: 0 auto; }
+      .price-section { margin-top: 0; border-radius: 0; }
+      .price-box { padding: 30px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Section with SEO Headings and Image Placeholder -->
+  <section style="padding: 120px 0 60px; background: linear-gradient(135deg, #f9f7f2 0%, #eef1f5 100%);">
+    <div class="container">
+      <div class="hero-wrapper">
+        
+        <!-- Блок с фото -->
+        <div class="hero-image-container">
+          <!-- 
+            !!! ВАЖНО: Замени src="natasha.jpg" на имя твоего файла с фото. 
+            Если файла нет, пока будет видно пустое место или битую картинку. 
+            Фото должно лежать в той же папке, что и index.html.
+          -->
+          <img src="natasha.png" alt="Юрист Наташа Бормашенко: консультация по банкротству">
+        </div>
+
+        <!-- Блок с текстом и SEO-заголовками -->
+        <div class="hero-content">
+          <h1>Банкротство физических лиц: списание долгов под ключ</h1>
+          <p class="lead">Юрист Наташа Бормашенко. Помогу законно избавиться от долгов по кредитам, микрозаймам и ЖКХ. Работаю строго по ФЗ‑127.</p>
+          <br/>
+          <a href="#contact" class="btn">Хочу бесплатную консультацию</a>
+          <p style="margin-top: 20px; color: var(--text-gray);">Более 8 лет практики. Средний срок списания долгов — 8 месяцев.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Страхи и Мифы -->
+  <section>
+    <div class="container">
+      <h2 class="text-center">Честный разговор: почему мы откладываем банкротство</h2>
+      <div class="grid-2" style="margin-top: 40px;">
+        <div class="card">
+          <h3>Стыд</h3>
+          <p style="margin-top: 10px; color: var(--text-gray);">Чувство вины — нормально, но оно не должно решать вашу судьбу. Банкротство — это не слабость, а инструмент закона.</p>
+        </div>
+        <div class="card">
+          <h3>Страх неизвестности</h3>
+          <p style="margin-top: 10px; color: var(--text-gray);">Страх неизвестности часто страшнее реальности. Мы всё разложим по полочкам: от первого шага до финального решения суда.</p>
+        </div>
+        <div class="card">
+          <h3>Надежда на чудо</h3>
+          <p style="margin-top: 10px; color: var(--text-gray);">Мы все ждём, что “само рассосётся”. Если чуда не случилось — пора переходить к плану, который точно сработает.</p>
+        </div>
+        <div class="card">
+          <h3>Недоверие к юристам</h3>
+          <p style="margin-top: 10px; color: var(--text-gray);">Я понимаю это недоверие. Развеять его можно только делом — моей работой под ключ и прозрачными условиями.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Стоимость (Новый блок) -->
+  <section class="price-section">
+    <div class="container">
+      <div class="text-center">
+        <h2>Прозрачная стоимость: никаких скрытых платежей</h2>
+        <p class="lead" style="max-width: 800px;">Знаю, что вопрос цены всегда волнует. Хочу сразу сказать: я не люблю сюрпризов. Стоимость моего сопровождения фиксируется в договоре и не меняется в процессе.</p>
+        
+        <div class="price-box" style="margin-top: 40px;">
+          <div class="price-large">от 150 000 ₽</div>
+          <div class="price-note">Полное сопровождение под ключ</div>
+          <div class="monthly-payment">или по 10 000 ₽ в месяц</div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 40px;">
+          <div class="card text-center">
+            <h3>Актуально для вас?</h3>
+            <p style="margin-top: 15px; color: var(--text-gray);">Банкротство — эффективное решение, если ваш долг составляет <strong>от 300 000 рублей</strong>. Если сумма меньше, я честно скажу об этом на консультации и предложу другие варианты.</p>
+          </div>
+          <div class="card text-center">
+            <h3>Что входит в стоимость?</h3>
+            <ul class="benefits-list" style="margin-top: 15px;">
+              <li>Анализ ситуации и подбор стратегии</li>
+              <li>Сбор документов и подготовка заявления</li>
+              <li>Представительство в Арбитражном суде</li>
+              <li>Работа с финансовым управляющим до результата</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="disclaimer">
+          Стоимость определяется индивидуально после анализа ситуации. Результаты зависят от обстоятельств дела. Проконсультируйтесь со специалистом.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Путь клиента -->
+  <section>
+    <div class="container">
+      <h2 class="text-center">Ваш путь без долгов: как я работаю под ключ</h2>
+      <div class="steps-grid">
+        <div class="step-item">
+          <span class="step-icon">🗣️</span>
+          <h3>Консультация и анализ</h3>
+          <p style="color: var(--text-gray); margin-top: 10px;">Смотрим, подходит ли банкротство, честно говорим о шансах.</p>
+        </div>
+        <div class="step-item">
+          <span class="step-icon">📄</span>
+          <h3>Сбор документов</h3>
+          <p style="color: var(--text-gray); margin-top: 10px;">Берём рутину на себя. Вам не придётся бегать по инстанциям.</p>
+        </div>
+        <div class="step-item">
+          <span class="step-icon">⚖️</span>
+          <h3>Подача в суд</h3>
+          <p style="color: var(--text-gray); margin-top: 10px;">Соблюдаем все требования и сроки подачи заявления.</p>
+        </div>
+        <div class="step-item">
+          <span class="step-icon">🛡️</span>
+          <h3>Результат</h3>
+          <p style="color: var(--text-gray); margin-top: 10px;">Доведение дела до определения суда и списания долгов.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section style="background: #fff;">
+    <div class="container">
+      <h2 class="text-center">Ответы на частые вопросы</h2>
+      <div class="faq-accordion">
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>А заберут ли мою квартиру?</span>
+            <span class="faq-toggle"></span>
+          </div>
+          <div class="faq-answer">
+            Единственное жильё (если оно не в ипотеке и не является предметом роскоши) защищено законом и не подлежит реализации в процедуре банкротства.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Это точно законно?</span>
+            <span class="faq-toggle"></span>
+          </div>
+          <div class="faq-answer">
+            Процедура регулируется ФЗ №127 «О несостоятельности (банкротстве)». Это официальный механизм защиты граждан, а не «лазейка».
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Сколько времени займёт процедура?</span>
+            <span class="faq-toggle"></span>
+          </div>
+          <div class="faq-answer">
+            В среднем процедура занимает от 6 до 12 месяцев. Точный срок зависит от сложности дела и загруженности суда.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA и Форма -->
+  <section style="background: #fff;" id="contact">
+    <div class="container text-center">
+      <h2>Хотите понять, подходит ли вам банкротство?</h2>
+      <p class="lead" style="margin-top: 20px;">На бесплатной консультации я разберу именно ваш случай, скажу точную стоимость и предложу план действий. Ни к чему не обязываю.</p>
+      
+      <form id="contactForm" style="max-width: 500px; margin: 50px auto; display: flex; flex-direction: column; gap: 15px;">
+        <input type="text" placeholder="Ваше имя" required style="padding: 18px; border: 1px solid var(--border-color); border-radius: 12px; font-size: 1rem;">
+        <input type="tel" placeholder="+7 (___) ___-__-__" required style="padding: 18px; border: 1px solid var(--border-color); border-radius: 12px; font-size: 1rem;">
+        <button type="submit" class="btn">Получить бесплатную консультацию</button>
+      </form>
+      
+      <p style="font-size: 0.85rem; color: var(--text-gray);">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Юрист Наташа Бормашенко</h4>
+          <p style="color: #94a3b8; line-height: 1.6; margin-bottom: 20px;">Помогаю людям законно освободиться от долгов и вернуть спокойствие в жизнь.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Контакты</h4>
+          <a href="tel:+79194547952" class="footer-link">+7 (919) 45-47-952</a>
+          <a href="mailto:natasha_mast@bk.ru" class="footer-link">natasha_mast@bk.ru</a>
+        </div>
+        <div class="footer-col">
+          <h4>Документы</h4>
+          <a href="#" class="footer-link">Политика конфиденциальности</a>
+          <a href="#" class="footer-link">Оферта</a>
+        </div>
+      </div>
+      <div style="text-align: center; padding-top: 40px; border-top: 1px solid #334155; color: #64748b; font-size: 0.9rem;">
+        <p>#ВАШЮРИСТ</p>
+        <p style="margin-top: 10px;">Результаты зависят от обстоятельств дела. Необходима индивидуальная консультация.</p>
+        <p>Сайт носит информационный характер и не является публичной офертой.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Аккордеон FAQ
+    document.querySelectorAll('.faq-question').forEach(item => {
+      item.addEventListener('click', () => {
+        const parent = item.parentElement;
+        const answer = parent.querySelector('.faq-answer');
+        
+        document.querySelectorAll('.faq-item').forEach(el => {
+          if (el !== parent) {
+            el.classList.remove('active');
+            el.querySelector('.faq-answer').classList.remove('open');
+          }
+        });
+
+        parent.classList.toggle('active');
+        answer.classList.toggle('open');
+      });
+    });
+
+    // Обработка формы
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const btn = this.querySelector('button[type="submit"]');
+      const originalText = btn.innerText;
+      
+      btn.innerText = 'Отправляем...';
+      btn.disabled = true;
+      
+      setTimeout(() => {
+        alert('Спасибо! Ваша заявка принята. Мы свяжемся с вами в ближайшее время.');
+        this.reset();
+        btn.innerText = originalText;
+        btn.disabled = false;
+      }, 1500);
+    });
+  </script>
+</body>
+</html>
